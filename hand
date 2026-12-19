@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+for python in "$root/.venv/bin/python" python3 "$HOME/ee451_ws/robocombo_hand/.venv/bin/python"; do
+    if "$python" -c 'import serial' >/dev/null 2>&1; then
+        exec "$python" "$root/hand.py" "$@"
+    fi
+done
+echo 'Install Python dependencies: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt' >&2
+exit 1
